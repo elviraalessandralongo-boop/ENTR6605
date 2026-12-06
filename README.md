@@ -1,38 +1,22 @@
 # Fika Break
 
 A weekly 20-minute coffee with people you haven't met yet. Toronto pilot, King & Bay.
-Next.js 16 + Tailwind + Supabase. See `CLAUDE.md` for the brief, decisions and data model.
 
-## Run it locally
+Plain static website: `index.html`, `style.css`, `script.js`. No build step, no npm.
+Double-click `index.html` to open it in a browser.
 
-Needs Node 22+ and Docker.
+## Connect the sign-up form to Supabase (one time)
 
-```bash
-npm install
-npx supabase start       # local Postgres, Auth and a test inbox (Mailpit)
-npx supabase db reset    # apply supabase/migrations
-cp .env.example .env.local
-```
+1. Create a free project at supabase.com.
+2. Open **SQL Editor → New query**, paste all of `supabase-setup.sql`, click **Run**.
+3. Open **Project Settings → API Keys** and copy the **Project URL** and the **publishable** key
+   (called the **anon** key on older projects).
+4. Paste both at the top of `script.js` (`SUPABASE_URL` and `SUPABASE_ANON_KEY`) and save.
 
-Fill `.env.local` with the URL and keys from `npx supabase status`, then:
+Sign-ups then appear in **Table Editor → members**. The public key can only add sign-ups;
+it can't read, change or delete them.
 
-```bash
-npm run seed             # 40 fake members, 2 placeholder cafés, 1 test season
-npm run dev
-```
+## Put it online
 
-- Sign up at http://localhost:3000/login. The magic-link email lands in Mailpit at http://127.0.0.1:54324.
-- Sign in as a seeded member without email: `npm run seed -- link member01@example.com`
-- Make yourself an admin (after signing in once): `npm run seed -- admin you@example.com`
-- Remove test data: `npm run seed -- reset`
-- After a schema change: `npm run db:types`
-
-## Hosted Supabase + Vercel
-
-1. Create a Supabase project and run the migration (`npx supabase link` then `npx supabase db push`).
-2. Auth → URL Configuration: set Site URL to your Vercel URL and add `https://<your-domain>/**` to redirect URLs.
-3. Auth → Email Templates → Magic Link *and* Confirm signup: paste `supabase/templates/magic_link.html`.
-   It links to `/auth/confirm?token_hash=…`, which works even when the email opens in a different browser.
-4. Vercel env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
-   Don't put `SUPABASE_SECRET_KEY` on Vercel yet; nothing in the app needs it.
-5. Supabase's built-in email sender is rate-limited; set up custom SMTP (e.g. Resend) before inviting 40 people.
+Any static host works, as the three files are the whole site. For example, drag the folder onto
+Netlify Drop (app.netlify.com/drop), or import the repo on Vercel with no build settings.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fika Break — a weekly coffee with new people</title>
+  <meta name="description" content="Twenty minutes, one table, a handful of downtown Toronto neighbours. A weekly coffee break with people you haven't met yet.">
+  <meta name="theme-color" content="#f6f1e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz@9..144&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a href="#" class="wordmark">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M6 13h16v6a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M22 15h1.5a3 3 0 0 1 0 6H22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11 9c0-1.5 1.5-1.5 1.5-3M15.5 9c0-1.5 1.5-1.5 1.5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>Fika Break</span>
+    </a>
+    <a href="#join" class="btn btn-quiet btn-small">Join</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">A Toronto pilot · King &amp; Bay</p>
+      <h1>A weekly coffee with people you haven&rsquo;t met yet.</h1>
+      <p class="lead">
+        Fika is the Swedish habit of stopping for coffee and conversation. Fika Break brings it
+        downtown: twenty minutes, one table, a handful of neighbours from nearby offices.
+      </p>
+      <div class="actions">
+        <a href="#join" class="btn btn-primary">Join the pilot</a>
+        <a href="#rules" class="btn btn-quiet">Read the house rules</a>
+      </div>
+    </section>
+
+    <section class="wrap steps" aria-label="How it works">
+      <div class="card">
+        <p class="step-number">1</p>
+        <h2>Sign up once</h2>
+        <p>Tell us a little about yourself below. It takes two minutes.</p>
+      </div>
+      <div class="card">
+        <p class="step-number">2</p>
+        <h2>Meet your table</h2>
+        <p>We seat you with four or so people from nearby offices you haven&rsquo;t met. A volunteer captain keeps things easy.</p>
+      </div>
+      <div class="card">
+        <p class="step-number">3</p>
+        <h2>Twenty minutes, every week</h2>
+        <p>Same table, same café, for a four-to-six-week season. Wednesdays at 3pm during the pilot.</p>
+      </div>
+      <div class="card">
+        <p class="step-number">4</p>
+        <h2>Then, a fresh table</h2>
+        <p>Each new season we reshuffle so you never sit with the same person twice.</p>
+      </div>
+    </section>
+
+    <section id="rules" class="wrap rules">
+      <h2>Just conversation. No selling.</h2>
+      <p>No pitching, recruiting or prospecting. Fika Break is a break, not a networking event.</p>
+    </section>
+
+    <section id="join" class="wrap join">
+      <div class="card form-card">
+        <p class="eyebrow">Join the pilot</p>
+        <h2 class="form-title">Pull up a chair</h2>
+        <p class="muted">Tablemates only ever see your first name and last initial.</p>
+
+        <form id="signup-form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="first_name">First name</label>
+              <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="60" required>
+            </div>
+            <div class="field">
+              <label for="last_name">Last name</label>
+              <input id="last_name" name="last_name" type="text" autocomplete="family-name" maxlength="60" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="role">Role</label>
+              <input id="role" name="role" type="text" autocomplete="organization-title" maxlength="120" placeholder="e.g. Product designer">
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>
+              A few interests <span id="interest-count" class="count" aria-live="polite"></span>
+            </legend>
+            <p class="hint">Pick up to five. They give your table something to start on.</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="interests" value="Books"><span>Books</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Coffee"><span>Coffee</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Cooking"><span>Cooking</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Cycling"><span>Cycling</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Design"><span>Design</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Film"><span>Film</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Hiking"><span>Hiking</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Live music"><span>Live music</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Parenting"><span>Parenting</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Podcasts"><span>Podcasts</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Running"><span>Running</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Tech"><span>Tech</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Theatre"><span>Theatre</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Toronto sports"><span>Toronto sports</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Travel"><span>Travel</span></label>
+            </div>
+          </fieldset>
+
+          <label class="check">
+            <input type="checkbox" name="can_do_wednesday">
+            <span>I can usually make <strong>Wednesdays at 3pm</strong> for 20 minutes.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="wants_to_captain">
+            <span>I&rsquo;d be happy to be a <strong>table captain</strong> (keep time, welcome newcomers).</span>
+          </label>
+
+          <!-- Spam trap: hidden from people, bots fill it in. -->
+          <div class="trap" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign me up</button>
+          <p id="signup-message" class="form-message" role="status" hidden></p>
+          <p class="fine-print">By joining you agree to keep it to conversation: no selling.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Fika Break · a Toronto pilot around King &amp; Bay</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
